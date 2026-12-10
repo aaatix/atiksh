@@ -19,6 +19,7 @@
     link:      optional outside link, e.g. "https://wespot.in"
 
   To add a project, copy one block, change it, and keep the commas.
+  Then bump the ?v= number on projects.js and styles.css in index.html and project.html.
 */
 window.PROJECTS = [
   {
