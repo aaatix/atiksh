@@ -23,6 +23,77 @@
 */
 window.PROJECTS = [
   {
+    slug: "pikes-peak",
+    title: "Pikes Peak Race Car Aero",
+    cats: "Aerodynamics · CFD",
+    where: "Purdue VIP · 2026 – Present",
+    desc: "CFD aerodynamics for a Pikes Peak hill-climb race car.",
+    overview: "I'm part of a Purdue Vertically Integrated Projects team working on the aerodynamics of a Pikes Peak hill-climb race car. We build on the team's existing vehicle models in SolidWorks and use CFD in Simcenter STAR-CCM+ to make the car faster than the current baseline. To learn the workflow, our team of five first ran a full CFD study of a Formula E car, from geometry and meshing through to a force breakdown for every component.",
+    img: "images/pikes-card.jpg",
+    cover: "images/pikes-cover.jpg",
+    specs: [
+      { value: "0.73", label: "Drag coefficient, Formula E study" },
+      { value: "≈ 230 N", label: "Drag at 20 m/s" },
+      { value: "3.1 M", label: "Cells, half-car mesh" },
+      { value: "55 %", label: "Of drag from the wheels" },
+    ],
+    sections: [
+      {
+        heading: "Why Pikes Peak is an aero problem",
+        text: "The Pikes Peak International Hill Climb runs 12.42 miles up a Colorado mountain through 156 turns and finishes above 14,000 ft. Up there the air is roughly a third thinner than at sea level. Aerodynamic force scales directly with air density, F = ½ρv²AC, so every wing and floor makes much less downforce near the summit than it does at the start line. That's why Pikes Peak cars carry such huge aero packages. The car has to produce enough grip in thin air without paying too much in drag, across a course that mixes slow hairpins with fast sweepers.",
+      },
+      {
+        heading: "Learning the workflow: a Formula E study",
+        text: "Before changing a real car, our team of five ran a complete CFD study of a Formula E car in STAR-CCM+. In Formula E energy is the limit, since every team gets a fixed amount of battery energy, so each newton of drag is energy that can't go into lap time. Downforce adds cornering grip, but the surfaces that make it usually bring drag with them. Our objectives were to measure overall drag and downforce at 20 m/s, break the forces down by component, visualise pressure and velocity to explain the numbers, and identify improvements.",
+      },
+      {
+        heading: "Geometry, domain and mesh",
+        text: "We split the car into parts (body, front and rear wings, tyres, rims, halo) so STAR-CCM+ could report the force on each one. Only half the car was modelled: a symmetry plane at the centreline halves the cell count, which is valid because the car runs straight with no yaw. The mesh is trimmed hexahedral, about 3.1 million cells for the half car, with a 20 mm base size and surface cells from 2 to 20 mm. Cells shrink near the car, where the flow changes fastest, and grow far away to keep the cost down. With no prism layers, the thin boundary layer on the surface is handled by wall functions rather than resolved.",
+      },
+      {
+        heading: "Physics setup",
+        text: "At 20 m/s air is effectively incompressible, so we ran a steady, 3D, incompressible RANS simulation with the segregated flow solver. RANS solves the time-averaged flow. For turbulence we used the SST k-ω model, a common choice for car aerodynamics because it handles both the flow near walls and the separated wakes behind the wheels. Boundary conditions were a 20 m/s velocity inlet, a pressure outlet, a slip-wall ground and the symmetry plane. Before trusting any number we checked convergence. Over about 1,250 iterations the residuals fell two to three orders of magnitude and levelled off, and the drag coefficient held steady at 0.73 from around iteration 150.",
+      },
+      {
+        heading: "What we found",
+        text: "The car's drag coefficient is 0.73, about 230 N at 20 m/s, and it is essentially lift-neutral: CL ≈ 0 ± 0.02. Breaking the forces down showed why. The floor does almost all the useful work. The plank and diffuser together make +0.79 of downforce coefficient for very little drag, because air speeds up under the car and its pressure drops. The body (−0.31) and wheels (−0.41) give nearly all of that back as lift, because air speeding over their curved tops lowers the pressure above them. The exposed wheels cause about 55 % of the total drag: they're blunt shapes that leave big wakes. Most surprising of all, the front wing makes slight lift. The pressure plots show high pressure on its underside, the opposite of what a wing should do.",
+      },
+      {
+        heading: "Limitations and next steps",
+        text: "Just as important as the results is knowing where they could be wrong. The velocity field showed the wake still reaching the outlet, so the domain was too short behind the car, which can affect drag. The next iteration needs a larger domain, prism layers and finer cells under the floor where most downforce is made, a moving ground with rotating wheels, a mesh-independence study, and race-representative speeds and yaw angles. Those same lessons carry straight into the Pikes Peak car. Our goal there is a CFD-tested aero design that beats the current baseline in the thin air at the top of the mountain.",
+      },
+    ],
+    did: [
+      "Built a CFD model of a Formula E car in Simcenter STAR-CCM+ with a team of five",
+      "Split the geometry by component and set up a half-car domain with a symmetry plane",
+      "Generated a 3.1-million-cell trimmed hexahedral mesh and checked cell quality",
+      "Set up a steady RANS simulation with SST k-ω turbulence and checked convergence",
+      "Broke drag and downforce down by component and explained them with pressure and velocity plots",
+      "Identified the model's limitations and planned the next simulation iteration",
+      "Applying the workflow to the team's Pikes Peak vehicle models in SolidWorks",
+    ],
+    skills: [
+      { name: "CFD in STAR-CCM+", detail: "Full workflow: geometry prep, meshing, physics setup, solving and post-processing." },
+      { name: "Meshing", detail: "Trimmed hex meshes, refinement zones, wall functions vs. prism layers, and cell quality." },
+      { name: "Turbulence modelling", detail: "RANS and SST k-ω, and why they suit car aerodynamics." },
+      { name: "Reading results critically", detail: "Convergence checks, error bars on noisy forces, and spotting a too-short domain." },
+      { name: "Race car aerodynamics", detail: "Floors and diffusers, wing lift vs. downforce, and wheel wakes." },
+      { name: "Aero at altitude", detail: "How thin air at Pikes Peak cuts downforce, and what that means for design." },
+      { name: "Team engineering", detail: "Splitting a simulation study across five people and presenting the findings." },
+    ],
+    tags: ["STAR-CCM+", "CFD", "SolidWorks", "RANS", "SST k-ω", "Aerodynamics", "Teamwork"],
+    gallery: [
+      { src: "images/pikes-fe-geometry.jpg", caption: "Formula E car geometry, split by component" },
+      { src: "images/pikes-fe-mesh.jpg", caption: "Symmetry-plane mesh, refined towards the car surface" },
+      { src: "images/pikes-fe-pressure-side.jpg", caption: "Surface pressure coefficient: stagnation in red on the nose and tyres" },
+      { src: "images/pikes-fe-pressure-under.jpg", caption: "Underside pressure: suction under the floor, strongest at the diffuser" },
+      { src: "images/pikes-fe-velocity.jpg", caption: "Velocity on the symmetry plane, showing the long low-speed wake" },
+      { src: "images/pikes-fe-downforce.jpg", caption: "Where the downforce comes from: the floor works, the body and wheels give it back" },
+      { src: "images/pikes-fe-drag.jpg", caption: "Where the drag comes from: wheels make about 55 %" },
+    ],
+    link: "",
+  },
+  {
     slug: "carbon-canards",
     title: "Carbon Fibre Canards",
     cats: "Composites · Rocketry",
