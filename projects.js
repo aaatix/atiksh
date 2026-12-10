@@ -15,7 +15,8 @@
     did:       list of things you did (bullets on the project page)
     skills:    optional skills learned [{ name: "...", detail: "..." }]
     tags:      tools and skills
-    gallery:   optional extra images [{ src: "images/x.jpg", caption: "..." }]
+    gallery:   optional extra images at the end [{ src, caption }]; prefer figs in sections
+    sections can carry figs: [{ src, caption, wide }] shown under that section's text
     link:      optional outside link, e.g. "https://wespot.in"
 
   To add a project, copy one block, change it, and keep the commas.
@@ -30,7 +31,7 @@ window.PROJECTS = [
     desc: "CFD aerodynamics for a Pikes Peak hill-climb race car.",
     overview: "I'm part of a Purdue Vertically Integrated Projects team working on the aerodynamics of a Pikes Peak hill-climb race car. We build on the team's existing vehicle models in SolidWorks and use CFD in Simcenter STAR-CCM+ to make the car faster than the current baseline. To learn the workflow, our team of five first ran a full CFD study of a Formula E car, from geometry and meshing through to a force breakdown for every component.",
     img: "images/pikes-card.jpg",
-    cover: "images/pikes-cover.jpg",
+    cover: "images/pikes-cover-pressure.jpg",
     specs: [
       { value: "0.73", label: "Drag coefficient, Formula E study" },
       { value: "≈ 230 N", label: "Drag at 20 m/s" },
@@ -49,6 +50,10 @@ window.PROJECTS = [
       {
         heading: "Geometry, domain and mesh",
         text: "We split the car into parts (body, front and rear wings, tyres, rims, halo) so STAR-CCM+ could report the force on each one. Only half the car was modelled: a symmetry plane at the centreline halves the cell count, which is valid because the car runs straight with no yaw. The mesh is trimmed hexahedral, about 3.1 million cells for the half car, with a 20 mm base size and surface cells from 2 to 20 mm. Cells shrink near the car, where the flow changes fastest, and grow far away to keep the cost down. With no prism layers, the thin boundary layer on the surface is handled by wall functions rather than resolved.",
+        figs: [
+          { src: "images/pikes-fe-geometry.jpg", caption: "Formula E car geometry, split by component" },
+          { src: "images/pikes-fe-mesh.jpg", caption: "Symmetry-plane mesh, refined towards the car surface" },
+        ],
       },
       {
         heading: "Physics setup",
@@ -57,10 +62,18 @@ window.PROJECTS = [
       {
         heading: "What we found",
         text: "The car's drag coefficient is 0.73, about 230 N at 20 m/s, and it is essentially lift-neutral: CL ≈ 0 ± 0.02. Breaking the forces down showed why. The floor does almost all the useful work. The plank and diffuser together make +0.79 of downforce coefficient for very little drag, because air speeds up under the car and its pressure drops. The body (−0.31) and wheels (−0.41) give nearly all of that back as lift, because air speeding over their curved tops lowers the pressure above them. The exposed wheels cause about 55 % of the total drag: they're blunt shapes that leave big wakes. Most surprising of all, the front wing makes slight lift. The pressure plots show high pressure on its underside, the opposite of what a wing should do.",
+        figs: [
+          { src: "images/pikes-fe-downforce.jpg", caption: "Where the downforce comes from: the floor works, the body and wheels give it back", wide: true },
+          { src: "images/pikes-fe-drag.jpg", caption: "Where the drag comes from: wheels make about 55 %", wide: true },
+          { src: "images/pikes-fe-pressure-under.jpg", caption: "Underside pressure: suction under the floor, strongest at the diffuser", wide: true },
+        ],
       },
       {
         heading: "Limitations and next steps",
         text: "Just as important as the results is knowing where they could be wrong. The velocity field showed the wake still reaching the outlet, so the domain was too short behind the car, which can affect drag. The next iteration needs a larger domain, prism layers and finer cells under the floor where most downforce is made, a moving ground with rotating wheels, a mesh-independence study, and race-representative speeds and yaw angles. Those same lessons carry straight into the Pikes Peak car. Our goal there is a CFD-tested aero design that beats the current baseline in the thin air at the top of the mountain.",
+        figs: [
+          { src: "images/pikes-fe-velocity.jpg", caption: "Velocity on the symmetry plane, showing the long low-speed wake" },
+        ],
       },
     ],
     did: [
@@ -82,15 +95,7 @@ window.PROJECTS = [
       { name: "Team engineering", detail: "Splitting a simulation study across five people and presenting the findings." },
     ],
     tags: ["STAR-CCM+", "CFD", "SolidWorks", "RANS", "SST k-ω", "Aerodynamics", "Teamwork"],
-    gallery: [
-      { src: "images/pikes-fe-geometry.jpg", caption: "Formula E car geometry, split by component" },
-      { src: "images/pikes-fe-mesh.jpg", caption: "Symmetry-plane mesh, refined towards the car surface" },
-      { src: "images/pikes-fe-pressure-side.jpg", caption: "Surface pressure coefficient: stagnation in red on the nose and tyres" },
-      { src: "images/pikes-fe-pressure-under.jpg", caption: "Underside pressure: suction under the floor, strongest at the diffuser" },
-      { src: "images/pikes-fe-velocity.jpg", caption: "Velocity on the symmetry plane, showing the long low-speed wake" },
-      { src: "images/pikes-fe-downforce.jpg", caption: "Where the downforce comes from: the floor works, the body and wheels give it back" },
-      { src: "images/pikes-fe-drag.jpg", caption: "Where the drag comes from: wheels make about 55 %" },
-    ],
+    gallery: [],
     link: "",
   },
   {
@@ -116,18 +121,30 @@ window.PROJECTS = [
       {
         heading: "Why canards",
         text: "Canards are small fins mounted near the front of a rocket, ahead of its centre of gravity. The main fins at the back keep a rocket stable by pulling the nose back into the wind. Canards up front do the opposite job: a small deflection creates a force far from the centre of gravity, which gives a lot of turning moment from a small surface. That makes them a good way to control roll and steer the rocket. Each canard is an all-moving fin on its own shaft, so the whole surface turns rather than just a flap. The catch is that the shaft has to carry every bit of aerodynamic load into the rocket, so the part has to be stiff, light and very strong at the joint.",
+        figs: [
+          { src: "images/canard-in-hand.jpg", caption: "A finished canard: the fin and pivot shaft moulded as one part" },
+        ],
       },
       {
         heading: "CAD and mould design",
         text: "We model each canard in Siemens NX as a single part: a thin swept fin with a cylindrical shaft running out from its root. From the part we design a two-part mould that is printed on a 3D printer. Each half carries one side of the cavity, and a ring of bolt holes around the edge lets the halves be clamped together, squeezing the layup to shape and pushing out extra resin. Designing the mould turned out to be as much work as designing the part: the halves have to line up, close evenly and release the cured part without damaging it.",
+        figs: [
+          { src: "images/canard-molds-1.jpg", caption: "Carbon fibre and epoxy laid up in the 3D-printed mould halves" },
+        ],
       },
       {
         heading: "Making the carbon fibre parts",
         text: "The canards are compression moulded. We wet out carbon fibre with epoxy and lay it into the mould halves by hand. Long continuous strands run down the shaft channel and fan out into the fin, where the loads are highest. Chopped fibre and a patch of woven cloth fill out the rest of the fin. Then the mould is bolted shut and left to cure under pressure. How the fibre is placed matters as much as how much there is. Chopped fibre fills complex shapes easily but is weaker, while continuous strands are strongest along their length. So the layup puts continuous fibre where the bending load runs and chopped fibre where it's needed to fill.",
+        figs: [
+          { src: "images/canard-molds-2.jpg", caption: "Continuous strands run down the shaft and fan into the fin" },
+        ],
       },
       {
         heading: "Finishing",
         text: "After demoulding, each part is trimmed and sanded with 220 grit to remove flash along the parting line and bring the edges back to the designed profile. A thin coat of epoxy applied with a foam brush seals the surface. The finished canards come out smooth, thin and noticeably stiffer than printed plastic of the same shape.",
+        figs: [
+          { src: "images/canard-pair.jpg", caption: "Canards being sanded and finished" },
+        ],
       },
       {
         heading: "Stress testing",
@@ -153,12 +170,7 @@ window.PROJECTS = [
       { name: "Finishing composites", detail: "Trimming, sanding and sealing parts to their final profile." },
     ],
     tags: ["Carbon Fibre", "Epoxy", "Compression Moulding", "3D Printing", "Siemens NX", "Testing", "Teamwork"],
-    gallery: [
-      { src: "images/canard-molds-1.jpg", caption: "Carbon fibre and epoxy laid up in the 3D-printed mould halves" },
-      { src: "images/canard-molds-2.jpg", caption: "Continuous strands run down the shaft and fan into the fin" },
-      { src: "images/canard-in-hand.jpg", caption: "A finished canard: the fin and pivot shaft moulded as one part" },
-      { src: "images/canard-pair.jpg", caption: "Canards being sanded and finished" },
-    ],
+    gallery: [],
     link: "",
   },
   {
@@ -180,10 +192,16 @@ window.PROJECTS = [
       {
         heading: "Design",
         text: "The rocket is 42.6 cm long with a 30 mm body. It has a parabolic nose cone to cut drag, a hollow 220 mm PLA body to keep weight down and three swept fins for stability. Inside are an 18 mm motor mount for the Estes C6-5, a 12-inch parachute on an elastic shock cord, and an Estes altimeter in its own compartment, shielded from the ejection charge, to record peak altitude. Two launch lugs guide it along a 1/8-inch launch rod.",
+        figs: [
+          { src: "images/l0-openrocket.jpg", caption: "OpenRocket design: 1.84 caliber stability, CG and CP marked" },
+        ],
       },
       {
         heading: "Simulation",
         text: "In OpenRocket the design reaches about 249 m, peaking near 7 seconds after launch at a top speed of 76.5 m/s. The parachute deploys close to apogee and the rocket comes down at about 4.8 m/s, landing after roughly 60 seconds. The centre of pressure sits 5.5 cm behind the centre of gravity, a margin of 1.84 calibers, so the rocket should fly straight without being so overstable that it weathercocks into the wind.",
+        figs: [
+          { src: "images/l0-flight-sim.jpg", caption: "Simulated flight: altitude, velocity and acceleration over time" },
+        ],
       },
       {
         heading: "Iterating on the design",
@@ -192,6 +210,10 @@ window.PROJECTS = [
       {
         heading: "Build and testing",
         text: "I exported the NX parts as STL files and had them printed in PLA at the Makerspace, with the nose cone and body as separate pieces. I left about 0.5 mm of diametral clearance on the nose cone shoulder so it seats without force, and opened the launch lug holes to 4 mm for the 1/8-inch rod. Because the clearances were worked out in CAD first, nothing needed a reprint. The finished rocket passed the PSP safety checklist: the parachute comes out without lifting the body, the motor is held mechanically rather than by friction, both lugs slide freely, the nose cone passes the fit tests, and both shock cord anchors held a 5 lb pull test.",
+        figs: [
+          { src: "images/l0-finished.jpg", caption: "Printed and assembled in PLA" },
+          { src: "images/l0-rocket.jpg", caption: "The finished rocket on the right" },
+        ],
       },
     ],
     did: [
@@ -210,12 +232,7 @@ window.PROJECTS = [
       { name: "Testing and verification", detail: "Checking a build against a written safety standard with fit tests and pull tests." },
     ],
     tags: ["OpenRocket", "Siemens NX", "3D Printing", "PLA", "Aerodynamics", "Stability Analysis"],
-    gallery: [
-      { src: "images/l0-openrocket.jpg", caption: "OpenRocket design: 1.84 caliber stability, CG and CP marked" },
-      { src: "images/l0-flight-sim.jpg", caption: "Simulated flight: altitude, velocity and acceleration over time" },
-      { src: "images/l0-rocket.jpg", caption: "The finished rocket on the right" },
-      { src: "images/l0-finished.jpg", caption: "Printed and assembled in PLA" },
-    ],
+    gallery: [],
     link: "",
   },
   {
@@ -241,6 +258,9 @@ window.PROJECTS = [
       {
         heading: "Choosing the optics",
         text: "I researched how aperture, focal length, magnification, light gathering and resolution trade off against each other, then compared lenses before buying. I chose a 50 mm doublet objective with a 700 mm focal length instead of a single lens like a magnifying glass. A doublet pairs two glasses so that different colours focus at nearly the same point, which cuts the coloured fringes, called chromatic aberration, that ruin planetary views. For eyepieces I picked a 25 mm for wide, bright views and an 8 mm for planetary detail.",
+        figs: [
+          { src: "images/telescope-eyepiece.jpg", caption: "Looking down the eyepiece" },
+        ],
       },
       {
         heading: "Doing the maths first",
@@ -253,14 +273,24 @@ window.PROJECTS = [
       {
         heading: "Materials and build",
         text: "PVC pipe made the structure cheap, stiff, easy to find and easy to cut. I compared pipe diameters, end caps, couplings and reducers, then used a large pipe for the main tube, a smaller pipe as the focusing drawtube, and reducers and couplings to step between diameters and hold the optics. The hardest part of the build was concentricity: the lenses had to stay centred on the same axis while the drawtube still moved freely.",
+        figs: [
+          { src: "images/telescope-pvc-parts.jpg", caption: "The PVC tube, reducer and drawtube test-fitted" },
+        ],
       },
       {
         heading: "Controlling stray light",
         text: "Bare PVC reflects light inside the tube, which washes out contrast and adds glare. The original design used internal baffles, rings that block light bouncing off the tube walls. Fitting several of them accurately inside a narrow PVC tube added a lot of complexity, though, and a badly sized baffle can block the image itself. So I weighed baffles against a simpler option, a blackened interior that absorbs stray light. Baffles control stray light better, but a black interior is faster, cheaper and less likely to go wrong. For a first build, simplicity won. I finished the outside with paint as well.",
+        figs: [
+          { src: "images/telescope-painting.jpg", caption: "Painting the main tube and focuser" },
+        ],
       },
       {
         heading: "First light",
         text: "Testing starts with the 25 mm eyepiece on a distant object on land to find focus, then moves to the sky and the 8 mm eyepiece for higher power. Pointed at Jupiter, the telescope showed the planet's disc with its moon Ganymede alongside, captured in the photo on this page. A 50 mm refractor like this should also show the four Galilean moons, Saturn's rings, craters along the Moon's terminator, and bright deep-sky objects like the Orion Nebula and the Pleiades under dark skies.",
+        figs: [
+          { src: "images/telescope-jupiter.jpg", caption: "Jupiter and its moon Ganymede through the telescope" },
+          { src: "images/telescope-tripod.jpg", caption: "The finished telescope on its tripod" },
+        ],
       },
     ],
     did: [
@@ -282,13 +312,7 @@ window.PROJECTS = [
       { name: "Fabrication and finishing", detail: "Cutting, assembling and painting a working instrument." },
     ],
     tags: ["Optics", "CAD", "PVC", "Astronomy", "Fabrication", "Cost Optimisation"],
-    gallery: [
-      { src: "images/telescope-jupiter.jpg", caption: "Jupiter and its moon Ganymede through the telescope" },
-      { src: "images/telescope-tripod.jpg", caption: "The finished telescope on its tripod" },
-      { src: "images/telescope-pvc-parts.jpg", caption: "The PVC tube, reducer and drawtube test-fitted" },
-      { src: "images/telescope-painting.jpg", caption: "Painting the main tube and focuser" },
-      { src: "images/telescope-eyepiece.jpg", caption: "Looking down the eyepiece" },
-    ],
+    gallery: [],
     link: "",
   },
   {
@@ -314,6 +338,9 @@ window.PROJECTS = [
       {
         heading: "Building the engine",
         text: "The engine is a coil of enamelled copper wire wound around a non-magnetic tube that guides a neodymium magnet on a shaft. When alternating current flows, the coil's field flips direction many times a second, pushing and pulling the magnet so it shuttles back and forth. Power comes from a low-voltage step-down transformer with fixed taps from 2 V upward, current-limited to 2 A, so the voltage can be changed in clean steps without ever connecting the coil to mains.",
+        figs: [
+          { src: "images/solenoid-engine.jpg", caption: "The solenoid engine: copper coil, guide tube and magnet on a shaft" },
+        ],
       },
       {
         heading: "The physics",
@@ -326,6 +353,9 @@ window.PROJECTS = [
       {
         heading: "Method",
         text: "The independent variable is the RMS voltage at 2, 4, 6, 8 and 10 V. The dependent variable is the number of complete oscillations in ten seconds, converted to hertz. Everything else stays fixed: supply frequency, coil geometry, magnet and orientation, alignment and timing window. Each voltage is run five times, with video used to count cycles. The coil is allowed to cool between runs because its resistance rises with temperature. Safety came first: insulated leads, a current-limited supply, a mechanical stop to keep the magnet in, and a watch on coil temperature.",
+        figs: [
+          { src: "images/solenoid-transformer.jpg", caption: "Step-down transformer used to set the AC voltage" },
+        ],
       },
       {
         heading: "Uncertainty and analysis",
@@ -354,10 +384,7 @@ window.PROJECTS = [
       { name: "Electrical safety", detail: "Working safely with current-limited low-voltage AC supplies and hot coils." },
     ],
     tags: ["Physics", "Electromagnetism", "Experimental Design", "Uncertainty Analysis", "Data Analysis", "Research"],
-    gallery: [
-      { src: "images/solenoid-engine.jpg", caption: "The solenoid engine: copper coil, guide tube and magnet on a shaft" },
-      { src: "images/solenoid-transformer.jpg", caption: "Step-down transformer used to set the AC voltage" },
-    ],
+    gallery: [],
     link: "",
   },
   {
@@ -387,6 +414,11 @@ window.PROJECTS = [
       {
         heading: "Designing the hull",
         text: "The hull went through careful design before anything was cut. I started with hand sketches of the frame, working out how the bamboo members would join and carry the deck, then modelled the hull in CAD. The final design is a raft of six bamboo stalks laid side by side, with the propeller at the stern. Modelling it first let us check proportions, where the electronics and filter would sit, and how wide the hull needed to be to stay stable, all before committing to real bamboo.",
+        figs: [
+          { src: "images/boat-hull-cad.jpg", caption: "CAD model of the hull: six bamboo stalks with the propeller at the stern" },
+          { src: "images/boat-sketch-1.jpg", caption: "Early hand sketch of the hull frame" },
+          { src: "images/boat-sketch-2.jpg", caption: "Working out the frame joints on paper" },
+        ],
       },
       {
         heading: "Hull, buoyancy and stability",
@@ -395,6 +427,9 @@ window.PROJECTS = [
       {
         heading: "Electronics and control",
         text: "An HC-05 Bluetooth module receives commands from a phone and passes them to an Arduino Nano over a serial link. The Arduino sends a throttle signal to a brushed ESC, which switches battery power to a DC motor driving the propeller, and drives an SG90 servo that turns the rudder to steer. The ESC controls speed with pulse-width modulation, switching the supply on and off thousands of times a second. The fraction of time it's on sets the average voltage the motor sees. Bluetooth runs at 2.4 GHz, a wavelength of about 12.5 cm, and water absorbs it strongly, so the module has to sit well above the waterline.",
+        figs: [
+          { src: "images/boat-bench-test.jpg", caption: "Bench-testing the Arduino, ESC and rudder servo" },
+        ],
       },
       {
         heading: "The physics of moving through water",
@@ -403,6 +438,11 @@ window.PROJECTS = [
       {
         heading: "Building it",
         text: "We bench-tested the electronics first: the Arduino, Bluetooth module, ESC, motor and a servo with a test rudder on a breadboard. We soldered the motor leads ourselves, then built a first hull from taped tubes with the electronics, a switch and a propeller mounted on top. The final hull follows the CAD model, with bamboo stalks lashed together. Building it showed us how much a real system adds beyond the concept: wiring that comes loose, waterproofing, weight balance, and keeping the antenna clear.",
+        figs: [
+          { src: "images/boat-prototype.jpg", caption: "Prototype hull with the Arduino, Bluetooth module, switch and propeller" },
+          { src: "images/boat-bamboo-build.jpg", caption: "Lashing the bamboo hull together while wiring the electronics" },
+          { src: "images/boat-soldering.jpg", caption: "Soldering the leads onto the drive motor" },
+        ],
       },
       {
         heading: "How it would be tested",
@@ -430,15 +470,7 @@ window.PROJECTS = [
       { name: "Teamwork and presenting", detail: "Splitting a build across a team and explaining the science to an audience." },
     ],
     tags: ["Arduino", "Bluetooth", "Electronics", "Soldering", "CAD", "Sustainability", "Materials", "Teamwork"],
-    gallery: [
-      { src: "images/boat-hull-cad.jpg", caption: "CAD model of the hull: six bamboo stalks with the propeller at the stern" },
-      { src: "images/boat-sketch-1.jpg", caption: "Early hand sketch of the hull frame" },
-      { src: "images/boat-sketch-2.jpg", caption: "Working out the frame joints on paper" },
-      { src: "images/boat-prototype.jpg", caption: "Prototype hull with the Arduino, Bluetooth module, switch and propeller" },
-      { src: "images/boat-bench-test.jpg", caption: "Bench-testing the Arduino, ESC and rudder servo" },
-      { src: "images/boat-bamboo-build.jpg", caption: "Lashing the bamboo hull together while wiring the electronics" },
-      { src: "images/boat-soldering.jpg", caption: "Soldering the leads onto the drive motor" },
-    ],
+    gallery: [],
     link: "",
   },
 ];
