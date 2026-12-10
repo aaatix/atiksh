@@ -220,4 +220,73 @@ window.PROJECTS = [
     ],
     link: "",
   },
+  {
+    slug: "solenoid-engine",
+    title: "Solenoid Engine",
+    cats: "Research · Electromagnetism",
+    where: "IB Physics Extended Essay · Gurgaon, India",
+    desc: "Does more voltage make an electromagnetic engine run faster?",
+    overview: "For my IB Physics Extended Essay I built a small solenoid engine, a coil that drives a magnet back and forth with alternating current, and designed an experiment around it. My research question: how does changing the AC voltage from 2 to 10 V affect how fast the engine oscillates, with the magnet kept the same?",
+    img: "images/solenoid-card.jpg",
+    cover: "images/solenoid-cover.jpg",
+    specs: [
+      { value: "2 – 10 V", label: "AC input range" },
+      { value: "5 × 5", label: "Voltages × repeat trials" },
+      { value: "10 s", label: "Counting window per trial" },
+      { value: "NdFeB", label: "Neodymium magnet" },
+    ],
+    sections: [
+      {
+        heading: "Why solenoids",
+        text: "A solenoid turns electrical energy into straight-line motion with no combustion. Current through a coil makes a magnetic field, and that field pushes or pulls on a magnet or a piece of iron. The same principle drives fuel injectors, valves, pumps and industrial positioning systems. I wanted to see how well a simple physics model could describe a real actuator, and whether the electrical input could be used to control the mechanical motion.",
+      },
+      {
+        heading: "Building the engine",
+        text: "The engine is a coil of enamelled copper wire wound around a non-magnetic tube that guides a neodymium magnet on a shaft. When alternating current flows, the coil's field flips direction many times a second, pushing and pulling the magnet so it shuttles back and forth. Power comes from a low-voltage step-down transformer with fixed taps from 2 V upward, current-limited to 2 A, so the voltage can be changed in clean steps without ever connecting the coil to mains.",
+      },
+      {
+        heading: "The physics",
+        text: "For a long coil the field is B = μ₀(N/ℓ)I, so it scales with the current. With alternating current the coil acts as both a resistor and an inductor. The current is the voltage divided by the impedance, Z = √(R² + (ωL)²), and it lags behind the voltage. A permanent magnet feels a force where the field changes across space: F = m(∂B/∂x). So at a fixed position, more voltage means more current, a stronger field and more force.",
+      },
+      {
+        heading: "The interesting part",
+        text: "More force doesn't automatically mean faster motion. In an ideal driven oscillator, m·ẍ + c·ẋ + kx = F₀cos(ωt), extra force raises the amplitude while the frequency stays locked to the supply. A real engine isn't ideal, though. Friction, missed cycles, impacts at the ends of the stroke and non-linear magnetic forces can all make the observed cycle rate depend on voltage. So my hypothesis was conditional: higher voltage may raise the cycle rate by overcoming friction and cutting missed strokes, until the motion syncs with the supply. A simple constant-force model predicts that frequency grows with √V for a permanent magnet, or with V for an iron armature. Telling those apart needs data on displacement and supply frequency.",
+      },
+      {
+        heading: "Method",
+        text: "The independent variable is the RMS voltage at 2, 4, 6, 8 and 10 V. The dependent variable is the number of complete oscillations in ten seconds, converted to hertz. Everything else stays fixed: supply frequency, coil geometry, magnet and orientation, alignment and timing window. Each voltage is run five times, with video used to count cycles. The coil is allowed to cool between runs because its resistance rises with temperature. Safety came first: insulated leads, a current-limited supply, a mechanical stop to keep the magnet in, and a watch on coil temperature.",
+      },
+      {
+        heading: "Uncertainty and analysis",
+        text: "Each frequency gets a combined uncertainty. The spread across repeat trials gives a standard error, timing and counting errors are added in quadrature, and I made sure the same effect isn't counted twice. Frequency is then plotted against voltage with error bars, and the fit is checked through its residuals rather than R² alone: a high R² doesn't prove the relationship is linear or that the force model is right.",
+      },
+      {
+        heading: "Evaluation",
+        text: "The main error sources I identified were vibration, changing friction, supply fluctuations, ambiguous cycle boundaries, and coil heating that drifts with run order. To improve the experiment I proposed a low-friction guide, randomised voltage order, automated optical counting, and measuring current, supply frequency and displacement together. A natural extension is a frequency sweep at constant current. That would show directly whether the engine follows the drive, skips cycles or resonates, which is exactly what matters when designing a real actuator.",
+      },
+    ],
+    did: [
+      "Built a working solenoid engine from a copper coil, a guide tube and a neodymium magnet",
+      "Framed a research question and hypothesis linking AC voltage to oscillation frequency",
+      "Derived the theory from coil field and AC impedance to magnet force and driven-oscillator dynamics",
+      "Designed a controlled experiment: 5 voltages, 5 repeat trials each, video-based cycle counting",
+      "Built a full uncertainty analysis, combining repeat scatter, timing and counting errors",
+      "Evaluated errors and limitations and proposed improvements and a frequency-sweep extension",
+    ],
+    skills: [
+      { name: "Electromagnetism", detail: "Solenoid fields, AC impedance and phase lag, and the forces on a magnet in a varying field." },
+      { name: "Oscillations and dynamics", detail: "Driven damped oscillators, resonance, and why force changes amplitude but not frequency." },
+      { name: "Experimental design", detail: "Choosing variables and controls, repeating trials and planning around heating and drift." },
+      { name: "Uncertainty analysis", detail: "Standard error, combining uncertainties in quadrature and avoiding double counting." },
+      { name: "Data analysis", detail: "Least-squares fits, residuals, and knowing what R² does and doesn't prove." },
+      { name: "Scientific writing", detail: "Writing an extended research essay with theory, method and critical evaluation." },
+      { name: "Electrical safety", detail: "Working safely with current-limited low-voltage AC supplies and hot coils." },
+    ],
+    tags: ["Physics", "Electromagnetism", "Experimental Design", "Uncertainty Analysis", "Data Analysis", "Research"],
+    gallery: [
+      { src: "images/solenoid-engine.jpg", caption: "The solenoid engine: copper coil, guide tube and magnet on a shaft" },
+      { src: "images/solenoid-transformer.jpg", caption: "Step-down transformer used to set the AC voltage" },
+    ],
+    link: "",
+  },
 ];
