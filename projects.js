@@ -146,4 +146,77 @@ window.PROJECTS = [
     ],
     link: "",
   },
+  {
+    slug: "homemade-telescope",
+    title: "Homemade Refractor Telescope",
+    cats: "Optics · Design & Build",
+    where: "Gurgaon, India · Personal project",
+    desc: "A low-cost PVC refractor that brought Jupiter and its moons into view.",
+    overview: "I wanted to understand how a telescope actually works, so instead of buying one I designed and built my own. It's a Keplerian refractor with a 50 mm doublet objective and a 700 mm focal length in a PVC body. It has two interchangeable eyepieces and a sliding drawtube for focus, and with it I've seen Jupiter and its moon Ganymede.",
+    img: "images/telescope-tripod.jpg",
+    cover: "images/telescope-cover.jpg",
+    specs: [
+      { value: "50 mm", label: "Doublet objective" },
+      { value: "700 mm", label: "Focal length (f/14)" },
+      { value: "28× / 87.5×", label: "With 25 mm and 8 mm eyepieces" },
+      { value: "PVC", label: "Body and drawtube" },
+    ],
+    sections: [
+      {
+        heading: "The goal",
+        text: "I set out to build a telescope that could show Jupiter, Saturn, the Moon and the brighter deep-sky objects, using cheap parts I could actually get hold of. The requirements were affordable components, a target magnification of around 100–120×, interchangeable eyepieces, adjustable focus, and a body that was light but rigid. I compared refractor and reflector designs and chose a Keplerian refractor. It's simple to build, cheap and well suited to planets.",
+      },
+      {
+        heading: "Choosing the optics",
+        text: "I researched how aperture, focal length, magnification, light gathering and resolution trade off against each other, then compared lenses before buying. I chose a 50 mm doublet objective with a 700 mm focal length instead of a single lens like a magnifying glass. A doublet pairs two glasses so that different colours focus at nearly the same point, which cuts the coloured fringes, called chromatic aberration, that ruin planetary views. For eyepieces I picked a 25 mm for wide, bright views and an 8 mm for planetary detail.",
+      },
+      {
+        heading: "Doing the maths first",
+        text: "Before building anything I worked out what the optics would do. Magnification is the objective's focal length divided by the eyepiece's: 700 / 25 = 28× and 700 / 8 = 87.5×. The focal ratio is 700 / 50 = f/14. That slow ratio helps keep chromatic aberration down, which makes it good for planets. A useful rule of thumb caps magnification at about twice the aperture in millimetres, or roughly 100× here. So although I'd started out aiming for 120×, 87.5× was the realistic high-power setting for a 50 mm lens. I also checked the exit pupil, the width of the beam of light that reaches your eye: 1.79 mm with the 25 mm eyepiece and 0.57 mm with the 8 mm. That's why the low-power view is so much brighter.",
+      },
+      {
+        heading: "CAD and mechanical design",
+        text: "From the optics I worked out the physical dimensions: a main tube of about 650 mm, and a focusing assembly about 140 mm long that slides inside it with around 50 mm of travel, enough to cover both eyepieces and any manufacturing error. I modelled the assembly in CAD to catch fit and alignment problems before cutting anything. The key requirement was keeping the objective and eyepiece on one common optical axis while letting the drawtube slide smoothly. The design also had to hold the lenses securely, leave room for tolerances and stop stray light leaking in through gaps.",
+      },
+      {
+        heading: "Materials and build",
+        text: "PVC pipe made the structure cheap, stiff, easy to find and easy to cut. I compared pipe diameters, end caps, couplings and reducers, then used a large pipe for the main tube, a smaller pipe as the focusing drawtube, and reducers and couplings to step between diameters and hold the optics. The hardest part of the build was concentricity: the lenses had to stay centred on the same axis while the drawtube still moved freely.",
+      },
+      {
+        heading: "Controlling stray light",
+        text: "Bare PVC reflects light inside the tube, which washes out contrast and adds glare. The original design used internal baffles, rings that block light bouncing off the tube walls. Fitting several of them accurately inside a narrow PVC tube added a lot of complexity, though, and a badly sized baffle can block the image itself. So I weighed baffles against a simpler option, a blackened interior that absorbs stray light. Baffles control stray light better, but a black interior is faster, cheaper and less likely to go wrong. For a first build, simplicity won. I finished the outside with paint as well.",
+      },
+      {
+        heading: "First light",
+        text: "Testing starts with the 25 mm eyepiece on a distant object on land to find focus, then moves to the sky and the 8 mm eyepiece for higher power. Pointed at Jupiter, the telescope showed the planet's disc with its moon Ganymede alongside, captured in the photo on this page. A 50 mm refractor like this should also show the four Galilean moons, Saturn's rings, craters along the Moon's terminator, and bright deep-sky objects like the Orion Nebula and the Pleiades under dark skies.",
+      },
+    ],
+    did: [
+      "Compared telescope designs and chose a Keplerian refractor for cost and planetary performance",
+      "Selected the optics after comparing lenses: a 50 mm f/14 doublet with 25 mm and 8 mm eyepieces",
+      "Calculated magnification, focal ratio, maximum useful magnification and exit pupil before building",
+      "Modelled the tube and sliding focuser in CAD, designing for alignment, tolerances and light leaks",
+      "Sourced and cut the PVC parts, assembled the optics and painted the telescope",
+      "Traded off internal baffles against a blackened interior for stray light control",
+      "Observed Jupiter and its moon Ganymede through the finished telescope",
+    ],
+    skills: [
+      { name: "Geometric optics", detail: "Focal length, aperture, magnification, focal ratio, exit pupil and chromatic aberration." },
+      { name: "Engineering calculations", detail: "Using the maths to size the optics and the tube before building anything." },
+      { name: "CAD and mechanical design", detail: "Designing an assembly around a precise optical axis, with a sliding focuser." },
+      { name: "Material selection and sourcing", detail: "Comparing parts on cost, availability, stiffness and how easy they are to work." },
+      { name: "Tolerancing and alignment", detail: "Keeping two lenses concentric across parts that have to slide." },
+      { name: "Trade-off analysis", detail: "Weighing optical performance against complexity and cost, as with the baffles." },
+      { name: "Fabrication and finishing", detail: "Cutting, assembling and painting a working instrument." },
+    ],
+    tags: ["Optics", "CAD", "PVC", "Astronomy", "Fabrication", "Cost Optimisation"],
+    gallery: [
+      { src: "images/telescope-jupiter.jpg", caption: "Jupiter and its moon Ganymede through the telescope" },
+      { src: "images/telescope-tripod.jpg", caption: "The finished telescope on its tripod" },
+      { src: "images/telescope-pvc-parts.jpg", caption: "The PVC tube, reducer and drawtube test-fitted" },
+      { src: "images/telescope-painting.jpg", caption: "Painting the main tube and focuser" },
+      { src: "images/telescope-eyepiece.jpg", caption: "Looking down the eyepiece" },
+    ],
+    link: "",
+  },
 ];
