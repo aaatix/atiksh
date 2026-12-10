@@ -52,13 +52,20 @@
 
     <div class="pj-cover" id="cover"></div>
 
+    <div class="wrap pj-specs" id="specs" hidden></div>
+
     <div class="wrap pj-body">
+      <div id="sections"></div>
       <section class="pj-sec" id="did-sec">
         <span class="eyebrow">What I did</span>
         <ul class="pj-list" id="did"></ul>
       </section>
+      <section class="pj-sec" id="skills-sec" hidden>
+        <span class="eyebrow">Skills I learned</span>
+        <div class="pj-skills" id="skills"></div>
+      </section>
       <section class="pj-sec">
-        <span class="eyebrow">Tools and skills</span>
+        <span class="eyebrow">Tools</span>
         <div class="tags" id="tags"></div>
       </section>
       <section class="pj-sec" id="gal-sec" hidden>
@@ -100,12 +107,22 @@ if (i < 0){
   $('overview').textContent = p.overview || p.desc;
   if (p.link) $('ext').innerHTML = `<a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">Visit site</a>`;
 
-  $('cover').innerHTML = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : '';
-  $('cover').dataset.hint = p.img || '';
+  const cover = p.cover || p.img;
+  $('cover').innerHTML = cover ? `<img src="${esc(cover)}" alt="${esc(p.title)}">` : '';
+  $('cover').dataset.hint = cover || '';
   const img = $('cover').querySelector('img');
   const empty = () => { $('cover').classList.add('empty'); img && img.remove(); };
   if (!img) empty(); else if (img.complete && img.naturalWidth === 0) empty(); else img.addEventListener('error', empty);
 
+  if (p.specs && p.specs.length){
+    $('specs').hidden = false;
+    $('specs').innerHTML = p.specs.map(s => `<div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('');
+  }
+  $('sections').innerHTML = (p.sections || []).map(s => `<section class="pj-sec"><span class="eyebrow">${esc(s.heading)}</span><p class="pj-text">${esc(s.text)}</p></section>`).join('');
+  if (p.skills && p.skills.length){
+    $('skills-sec').hidden = false;
+    $('skills').innerHTML = p.skills.map(k => `<div><h3>${esc(k.name)}</h3><p>${esc(k.detail)}</p></div>`).join('');
+  }
   if (p.did && p.did.length) $('did').innerHTML = p.did.map(d => `<li>${esc(d)}</li>`).join('');
   else $('did-sec').hidden = true;
   $('tags').innerHTML = (p.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
@@ -116,6 +133,7 @@ if (i < 0){
     $('gallery').innerHTML = gal.map(g => `<figure><img src="${esc(g.src)}" alt="${esc(g.caption || p.title)}" loading="lazy">${g.caption ? `<figcaption>${esc(g.caption)}</figcaption>` : ''}</figure>`).join('');
   }
 
+  if (all.length < 2) document.querySelector('.pj-nav').hidden = true;
   const prev = all[(i - 1 + all.length) % all.length], next = all[(i + 1) % all.length];
   $('prev').href = 'project.html?p=' + encodeURIComponent(prev.slug); $('prev').querySelector('strong').textContent = '‹ ' + prev.title;
   $('next').href = 'project.html?p=' + encodeURIComponent(next.slug); $('next').querySelector('strong').textContent = next.title + ' ›';
