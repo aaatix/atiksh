@@ -236,6 +236,88 @@ window.PROJECTS = [
     link: "",
   },
   {
+    slug: "rocket-trajectory-simulator",
+    title: "Rocket Trajectory Simulator",
+    cats: "Simulation · MATLAB",
+    where: "Purdue ENGR 133 · Fall 2026",
+    desc: "A MATLAB program that predicts a model rocket's flight before launch.",
+    overview: "Some of my model rocket launches failed because of things I didn't plan for, like wind pushing a rocket off course. So I built a MATLAB simulator that predicts the whole flight before launch. You enter the rocket's specs, the launch conditions and a real motor's thrust curve. It steps through the flight 100 times a second and tells you how high the rocket goes, how fast it lands and how far the wind carries it.",
+    img: "images/rocketsim-flight-path.jpg",
+    cover: "images/rocketsim-cover.jpg",
+    specs: [
+      { value: "233.7 m", label: "Predicted apogee, example run" },
+      { value: "0.01 s", label: "Time step" },
+      { value: "8.82 N·s", label: "C6 impulse, matches published 8.8" },
+      { value: "7", label: "User-defined functions" },
+    ],
+    sections: [
+      {
+        heading: "Why build it",
+        text: "Before every launch a flyer wants three answers. How high will it go? Is the parachute big enough to land without damage? How far will the wind carry it? These are hard to work out by hand because none of the forces stay constant. The motor's thrust spikes and then settles, the rocket gets lighter as propellant burns, drag grows with the square of speed, and wind pushes the rocket sideways once the parachute opens. Teams like the Purdue Space Program run tools like OpenRocket before launches, and I wanted to understand what those tools are actually doing. This is also the first step toward a project I'd love to build: a full spaceflight simulator that builds a rocket from CAD and pulls live weather for the launch site.",
+      },
+      {
+        heading: "The physics",
+        text: "At every time step the program applies Newton's second law. The net force is thrust plus drag plus gravity. Thrust acts along the rocket's heading. Drag acts opposite to the rocket's motion relative to the air: F = −½ρC_DA|v_rel|v_rel, where v_rel is the rocket's velocity minus the wind. The program turns force into acceleration with a = F/m, then updates the velocity and position with a semi-implicit Euler step: v ← v + aΔt, then x ← x + vΔt, with Δt = 0.01 s. To keep the model tractable it assumes a 2D flight, sea-level air density, constant drag coefficients, mass that drops linearly during the burn, a parachute that opens instantly at apogee, and constant horizontal wind.",
+        figs: [
+          { src: "images/rocketsim-forces.jpg", caption: "The forces acting at every time step: thrust, drag and gravity, with the rocket turned into the oncoming air" },
+        ],
+      },
+      {
+        heading: "Real motor data",
+        text: "Instead of assuming one average thrust, the simulator reads a motor's measured thrust curve from a CSV file with readtable. It then uses interp1 to find the thrust at every 0.01 s step from the roughly 25 data points. That matters because real motors don't push evenly: the Estes C6 spikes to 14.1 N, then settles near 4.5 N for the rest of its 1.86 s burn. As a check, trapz integrates the area under the curve to get the total impulse, 8.82 N·s, which matches the published 8.8 N·s. Switching motors is just a different file downloaded from ThrustCurve.org.",
+      },
+      {
+        heading: "Inside each time step",
+        text: "Every 0.01 s the simulator updates the mass as propellant burns off and finds the airspeed by subtracting the wind. It then sets the heading: along the launch angle while the rocket is still on its 1 m rail, and into the oncoming air once it clears it. That second rule is what makes a real rocket turn into the wind, known as weathercocking. Next it picks the flight phase (burn, coast or parachute descent) and adds up the forces for that phase. It holds the rocket on the pad until thrust beats gravity, so it can't sink into the ground at the start, and it stops the moment the rocket lands.",
+      },
+      {
+        heading: "Program structure",
+        text: "The program is a main script that calls seven user-defined functions. They get and validate the inputs, load the thrust curve, compute drag, run the simulation, print a summary, plot the flight and save a results file. Every input is read as text and checked, so typing letters, an out-of-range value, a missing file or a motor too weak to lift the rocket gives a clear error and asks again instead of crashing. Each run saves its own numbered results file, and an outer loop lets you compare as many designs, parachutes or wind conditions as you want.",
+        figs: [
+          { src: "images/rocketsim-flowchart.jpg", caption: "Flowchart of the main program: double boxes are the user-defined functions" },
+        ],
+      },
+      {
+        heading: "Results",
+        text: "For the example rocket, 100 g with an Estes C6, a 0.45 m parachute, an 85° launch and 3 m/s of wind, the simulator predicts an apogee of 233.7 m (767 ft) at 7.30 s. Top speed is 68.5 m/s, right at motor burnout. The rocket comes down after 93.5 s, landing 217.7 m from the pad at 4.0 m/s, which the recovery check flags as safe. The flight path shows weathercocking clearly: the rocket turns into the wind on the way up and reaches apogee about 40 m upwind of the pad before the parachute drifts it back downwind.",
+        figs: [
+          { src: "images/rocketsim-matlab-plots.jpg", caption: "MATLAB output for the example run: flight path by phase, altitude, speed and the C6 thrust curve", wide: true },
+        ],
+      },
+      {
+        heading: "What changes the flight",
+        text: "Changing one input at a time showed which variables matter. Adding just 50 g cuts the apogee by more than half, from 234 m to 113 m, because the C6 only sustains about 4.5 N after its spike. Wind dominates recovery: with no wind the rocket lands 56 m away, while in 8 m/s wind it lands 390 m away, and the apogee drops to 182 m because the rocket tilts into the wind and spends energy moving sideways. A smaller parachute cuts drift but lands harder. A perfectly vertical launch actually lands 60 m closer, because the rocket turns further into the wind on the way up. Drag itself costs a lot: with almost no drag the same rocket would reach 357 m instead of 234 m, about 35 % higher.",
+        figs: [
+          { src: "images/rocketsim-sensitivity.jpg", caption: "Max altitude and landing distance when one input is changed at a time", wide: true },
+        ],
+      },
+      {
+        heading: "Limitations and next steps",
+        text: "The recovery check uses the total landing speed, which includes sideways drift, so strong wind can flag a parachute as too small even when the vertical descent rate is fine. The next version would open the parachute on the motor's real ejection delay instead of exactly at apogee, model thinner air at altitude, and add a 3D animated flight. Further out is the full spaceflight simulator, with CAD-built rockets and live launch-site weather.",
+      },
+    ],
+    did: [
+      "Built a model rocket flight simulator in MATLAB, from the physics model to plots and saved results",
+      "Modelled thrust, drag, gravity, changing mass, wind and weathercocking with a 0.01 s time step",
+      "Used readtable, interp1 and trapz to fly real motor thrust curves and check total impulse",
+      "Structured the program into seven user-defined functions with full input validation",
+      "Ran one-variable-at-a-time studies on mass, wind, parachute size and launch angle",
+      "Documented it with flowcharts, a user manual and a presentation",
+    ],
+    skills: [
+      { name: "Numerical simulation", detail: "Turning Newton's second law into a time-stepping solver, and choosing a sensible time step." },
+      { name: "MATLAB programming", detail: "Structs, preallocated arrays, loops, local and separate-file functions, and file I/O." },
+      { name: "Working with real data", detail: "Reading measured thrust curves, interpolating them, and checking them against published values." },
+      { name: "Flight dynamics", detail: "Drag, changing mass, weathercocking, and the burn, coast and descent phases." },
+      { name: "Robust input handling", detail: "Validating every input so the program explains errors instead of crashing." },
+      { name: "Sensitivity analysis", detail: "Changing one variable at a time to see what really drives a design." },
+      { name: "Technical documentation", detail: "Flowcharts, a user manual and a report others can follow." },
+    ],
+    tags: ["MATLAB", "Numerical Methods", "Simulation", "Flight Dynamics", "Data Analysis", "Rocketry"],
+    gallery: [],
+    link: "",
+  },
+  {
     slug: "homemade-telescope",
     title: "Homemade Refractor Telescope",
     cats: "Optics · Design & Build",
