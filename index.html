@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261210g">
+<link rel="stylesheet" href="styles.css?v=20261210h">
 </head>
 <body>
 
@@ -37,10 +37,10 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="m-only"><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
+      <li class="m-only"><a href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a></li>
     </ul>
     <!-- Put resume.pdf in the same folder as this file -->
-    <a class="nav-cta" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a>
     <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -61,7 +61,7 @@
     <p>I'm Atiksh. I work on race car aerodynamics and rockets, and I like taking a design from CAD to something that actually works.</p>
     <div class="ctas">
       <a class="btn primary" href="#projects">See my work</a>
-      <a class="link" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="link" href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
   <a class="scroll-hint" href="#projects" aria-label="Scroll to projects"></a>
@@ -157,7 +157,7 @@
 </footer>
 
 <!-- Bump ?v= on projects.js and styles.css with every update so browsers fetch the new files -->
-<script src="projects.js?v=20261210g"></script>
+<script src="projects.js?v=20261210h"></script>
 <script>
 const PROJECTS = window.PROJECTS;
 const $ = id => document.getElementById(id);
@@ -224,6 +224,6 @@ $('copy').addEventListener('click', () => {
   navigator.clipboard?.writeText(addr).then(() => { $('toast').textContent = 'Copied to clipboard'; setTimeout(() => $('toast').textContent = '', 1800); });
 });
 </script>
-<script src="sims.js?v=20261210g"></script>
+<script src="sims.js?v=20261210h"></script>
 </body>
 </html>
