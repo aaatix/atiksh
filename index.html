@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261210h">
+<link rel="stylesheet" href="styles.css?v=20261213">
 </head>
 <body>
 
@@ -37,10 +37,10 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="m-only"><a href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a></li>
+      <li class="m-only"><a href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a></li>
     </ul>
     <!-- Put resume.pdf in the same folder as this file -->
-    <a class="nav-cta" href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a>
     <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -61,13 +61,23 @@
     <p>I'm Atiksh. I work on race car aerodynamics and rockets, and I like taking a design from CAD to something that actually works.</p>
     <div class="ctas">
       <a class="btn primary" href="#projects">See my work</a>
-      <a class="link" href="resume.pdf?v=20261210h" target="_blank" rel="noopener">Resume</a>
+      <a class="link" href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
   <a class="scroll-hint" href="#projects" aria-label="Scroll to projects"></a>
 </header>
 
 <main>
+
+  <section id="events" class="events">
+    <div class="wrap events-in reveal">
+      <div class="events-head">
+        <span class="eyebrow">Recently attended</span>
+        <h2>Events</h2>
+      </div>
+      <div class="events-row" id="events-row"></div>
+    </div>
+  </section>
 
   <section id="projects">
     <div class="wrap section-head reveal">
@@ -157,9 +167,11 @@
 </footer>
 
 <!-- Bump ?v= on projects.js and styles.css with every update so browsers fetch the new files -->
-<script src="projects.js?v=20261210h"></script>
+<script src="projects.js?v=20261213"></script>
+<script src="events.js?v=20261213"></script>
 <script>
 const PROJECTS = window.PROJECTS;
+const EVENTS = window.EVENTS || [];
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fallback(box){
@@ -183,6 +195,20 @@ rail.innerHTML = PROJECTS.map((p, i) => `
     <button class="plus" data-i="${i}" aria-label="Preview ${esc(p.title)}">+</button>
   </article>`).join('');
 rail.querySelectorAll('.thumb').forEach(fallback);
+
+// recently attended events (hidden if the list is empty)
+if (EVENTS.length) {
+  $('events-row').innerHTML = EVENTS.map(e => `
+    <article class="event">
+      <span class="eyebrow">${esc(e.date)}</span>
+      <h3>${esc(e.name)}</h3>
+      <p class="event-host">${esc(e.host)}</p>
+      ${e.note ? `<p class="event-note">${esc(e.note)}</p>` : ''}
+      ${e.link ? `<a class="event-link" href="${esc(e.link)}" target="_blank" rel="noopener">Read my post ›</a>` : ''}
+    </article>`).join('');
+} else {
+  $('events').hidden = true;
+}
 
 // preview sheet
 const sheet = $('sheet');
@@ -224,6 +250,6 @@ $('copy').addEventListener('click', () => {
   navigator.clipboard?.writeText(addr).then(() => { $('toast').textContent = 'Copied to clipboard'; setTimeout(() => $('toast').textContent = '', 1800); });
 });
 </script>
-<script src="sims.js?v=20261210h"></script>
+<script src="sims.js?v=20261213"></script>
 </body>
 </html>
