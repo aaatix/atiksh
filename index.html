@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261213">
+<link rel="stylesheet" href="styles.css?v=20261213b">
 </head>
 <body>
 
@@ -37,10 +37,10 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="m-only"><a href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a></li>
+      <li class="m-only"><a href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a></li>
     </ul>
     <!-- Put resume.pdf in the same folder as this file -->
-    <a class="nav-cta" href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a>
     <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -61,7 +61,7 @@
     <p>I'm Atiksh. I work on race car aerodynamics and rockets, and I like taking a design from CAD to something that actually works.</p>
     <div class="ctas">
       <a class="btn primary" href="#projects">See my work</a>
-      <a class="link" href="resume.pdf?v=20261213" target="_blank" rel="noopener">Resume</a>
+      <a class="link" href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
   <a class="scroll-hint" href="#projects" aria-label="Scroll to projects"></a>
@@ -147,9 +147,18 @@
     <div class="wrap contact reveal">
       <span class="eyebrow">Contact</span>
       <h2>Let's talk.</h2>
-      <a class="email" id="email" href="mailto:vtikshverma@gmail.com">vtikshverma@gmail.com</a>
+      <!-- The address is not in this file: it is assembled in the script below only after the human check passes. -->
+      <form class="gate" id="gate" autocomplete="off" novalidate>
+        <label class="gate-q" for="gate-answer">Quick check so bots can't collect my email: what is <span id="gate-sum">…</span>?</label>
+        <div class="gate-row">
+          <input class="gate-input" id="gate-answer" type="text" inputmode="numeric" maxlength="3" required>
+          <input class="gate-hp" id="gate-hp" type="text" name="website" tabindex="-1" aria-hidden="true">
+          <button class="btn primary" type="submit">Show email</button>
+        </div>
+      </form>
+      <a class="email" id="email" hidden></a>
       <div class="ctas">
-        <button type="button" class="btn primary" id="copy">Copy email</button>
+        <button type="button" class="btn primary" id="copy" hidden>Copy email</button>
         <a class="btn ghost" href="https://www.linkedin.com/in/atikshverma/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn ghost" href="https://github.com/aaatix" target="_blank" rel="noopener">GitHub</a>
       </div>
@@ -167,8 +176,8 @@
 </footer>
 
 <!-- Bump ?v= on projects.js and styles.css with every update so browsers fetch the new files -->
-<script src="projects.js?v=20261213"></script>
-<script src="events.js?v=20261213"></script>
+<script src="projects.js?v=20261213b"></script>
+<script src="events.js?v=20261213b"></script>
 <script>
 const PROJECTS = window.PROJECTS;
 const EVENTS = window.EVENTS || [];
@@ -244,12 +253,33 @@ const secObs = new IntersectionObserver(es => es.forEach(en => {
 const rev = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting){ en.target.classList.add('in'); rev.unobserve(en.target); } }), { threshold: 0.12 });
 document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (el.classList.contains('card') ? (i % 3) * 90 : el.classList.contains('skill') || el.classList.contains('tile') ? (i % 4) * 80 : 0) + 'ms'; rev.observe(el); });
 
+// email behind a human check: a small sum, a hidden field only bots fill in, and a minimum time on the page
+const gateStart = Date.now();
+const ga = 2 + Math.floor(Math.random() * 8), gb = 2 + Math.floor(Math.random() * 8);
+$('gate-sum').textContent = ga + ' + ' + gb;
+function showEmail(){
+  const addr = ['vtiksh', 'verma'].join('') + String.fromCharCode(64) + ['gmail', 'com'].join('.');
+  $('email').textContent = addr;
+  $('email').href = 'mai' + 'lto:' + addr;
+  $('email').hidden = false; $('copy').hidden = false; $('gate').hidden = true;
+  try { sessionStorage.setItem('human', '1'); } catch (e) {}
+}
+try { if (sessionStorage.getItem('human') === '1') showEmail(); } catch (e) {}
+$('gate').addEventListener('submit', ev => {
+  ev.preventDefault();
+  const ok = parseInt($('gate-answer').value, 10) === ga + gb;
+  if ($('gate-hp').value) return;                          // hidden field filled: a bot
+  if (Date.now() - gateStart < 1500) { $('toast').textContent = 'Too quick. Try again in a second.'; return; }
+  if (ok) { $('toast').textContent = ''; showEmail(); }
+  else { $('toast').textContent = 'Not quite. Try again.'; $('gate-answer').select(); }
+});
+
 // copy email
 $('copy').addEventListener('click', () => {
   const addr = $('email').textContent.trim();
   navigator.clipboard?.writeText(addr).then(() => { $('toast').textContent = 'Copied to clipboard'; setTimeout(() => $('toast').textContent = '', 1800); });
 });
 </script>
-<script src="sims.js?v=20261213"></script>
+<script src="sims.js?v=20261213b"></script>
 </body>
 </html>

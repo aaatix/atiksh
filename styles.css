@@ -230,3 +230,14 @@ section.events{padding:clamp(48px,7vw,80px) 0 0}
 .event-link{margin-top:14px;font-size:15px;color:#fff}
 .event-link:hover{text-decoration:underline}
 @media (max-width:620px){.events-row{grid-auto-columns:85%}}
+
+/* ---------- Email human check ---------- */
+.gate{margin-top:24px}
+.gate[hidden]{display:none}
+.gate-q{display:block;font-size:17px;color:var(--mute)}
+.gate-q span{color:var(--ink);font-weight:600}
+.gate-row{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.gate-input{width:84px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--rule);background:var(--surf);color:var(--ink);font:inherit;font-size:19px;text-align:center}
+.gate-input:focus{outline:2px solid #fff;outline-offset:2px}
+.gate-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.email[hidden],#copy[hidden]{display:none}
