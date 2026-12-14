@@ -1261,7 +1261,7 @@
           const r = Math.hypot(p.x, p.y); if (r < 1.02){ p.x *= 1.02 / r; p.y *= 1.02 / r; }
         }
         dye = dye.filter(p => p.x < xmaxU + 1 && Math.abs(p.y) < ymaxU + 2);
-        const cap = mobile ? 3500 : 6500; if (dye.length > cap) dye.splice(0, dye.length - cap);
+        const cap = mobile ? 1500 : 3500; if (dye.length > cap) dye.splice(0, dye.length - cap);
       }
     }
     function spawnBg(p, any){ p.x = any ? -cx / a + Math.random() * (xmaxU + cx / a) : -cx / a - Math.random(); p.y = (Math.random() * H - cy) / a; }
@@ -1437,7 +1437,7 @@
   let cur, name;
 
   function size(){
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5); // capped: full retina resolution costs a lot for little visible gain
     W = cv.clientWidth; H = cv.clientHeight;
     cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     mobile = W < 720;
@@ -1463,7 +1463,9 @@
     if (q && scenes[q]) return q;
     let last = null;
     try { last = localStorage.getItem('lastSim'); } catch (e) {}
-    const opts = order.length > 1 ? order.filter(o => o !== last) : order;
+    // vortex is by far the heaviest scene (~10x the others), so it never opens the page; Next simulation still reaches it
+    const pool = order.filter(o => o !== 'vortex');
+    const opts = pool.length > 1 ? pool.filter(o => o !== last) : pool;
     return opts[Math.floor(Math.random() * opts.length)];
   }
 

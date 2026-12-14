@@ -17,10 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://atikshverma.com/images/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261213b">
+<link rel="stylesheet" href="styles.css?v=20261214a">
 </head>
 <body class="project-page">
 
@@ -32,9 +29,9 @@
       <li><a href="index.html#about">About</a></li>
       <li><a href="index.html#skills">Skills</a></li>
       <li><a href="index.html#contact">Contact</a></li>
-      <li class="m-only"><a href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a></li>
+      <li class="m-only"><a href="resume.pdf?v=20261214a" target="_blank" rel="noopener">Resume</a></li>
     </ul>
-    <a class="nav-cta" href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="resume.pdf?v=20261214a" target="_blank" rel="noopener">Resume</a>
     <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -56,17 +53,15 @@
 
     <div class="wrap pj-body">
       <div id="sections"></div>
-      <section class="pj-sec" id="did-sec">
-        <span class="eyebrow">What I did</span>
-        <ul class="pj-list" id="did"></ul>
-      </section>
-      <section class="pj-sec" id="skills-sec" hidden>
-        <span class="eyebrow">Skills I learned</span>
-        <div class="pj-skills" id="skills"></div>
-      </section>
-      <section class="pj-sec">
-        <span class="eyebrow">Tools</span>
-        <div class="tags" id="tags"></div>
+      <section class="pj-sec pj-learned">
+        <div id="skills-sec" hidden>
+          <span class="eyebrow">Skills I learned</span>
+          <div class="tags pj-skills" id="skills"></div>
+        </div>
+        <div>
+          <span class="eyebrow">Tools</span>
+          <div class="tags" id="tags"></div>
+        </div>
       </section>
       <section class="pj-sec" id="gal-sec" hidden>
         <span class="eyebrow">Gallery</span>
@@ -89,7 +84,7 @@
 </footer>
 
 <!-- Bump ?v= on projects.js and styles.css with every update so browsers fetch the new files -->
-<script src="projects.js?v=20261213b"></script>
+<script src="projects.js?v=20261214a"></script>
 <script>
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -109,7 +104,7 @@ if (i < 0){
   if (p.link) $('ext').innerHTML = `<a class="btn primary" href="${esc(p.link)}" target="_blank" rel="noopener">Visit site</a>`;
 
   const cover = p.cover || p.img;
-  $('cover').innerHTML = cover ? `<img src="${esc(cover)}" alt="${esc(p.title)}">` : '';
+  $('cover').innerHTML = cover ? `<img src="${esc(cover)}" alt="${esc(p.title)}" fetchpriority="high">` : '';
   $('cover').dataset.hint = cover || '';
   const img = $('cover').querySelector('img');
   const empty = () => { $('cover').classList.add('empty'); img && img.remove(); };
@@ -119,15 +114,14 @@ if (i < 0){
     $('specs').hidden = false;
     $('specs').innerHTML = p.specs.map(s => `<div><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join('');
   }
-  const fig = f => `<figure${f.wide ? ' class="wide"' : ''}><img src="${esc(f.src)}" alt="${esc(f.caption || p.title)}" loading="lazy">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
+  const fig = f => `<figure${f.wide ? ' class="wide"' : ''}><img src="${esc(f.src)}" alt="${esc(f.caption || p.title)}" loading="lazy" decoding="async">${f.caption ? `<figcaption>${esc(f.caption)}</figcaption>` : ''}</figure>`;
   const figs = list => { list = (list || []).filter(f => f && f.src); return list.length ? `<div class="pj-figs n${Math.min(list.length, 3)}">${list.map(fig).join('')}</div>` : ''; };
   $('sections').innerHTML = (p.sections || []).map(s => `<section class="pj-sec"><span class="eyebrow">${esc(s.heading)}</span><p class="pj-text">${esc(s.text)}</p>${figs(s.figs)}</section>`).join('');
   if (p.skills && p.skills.length){
     $('skills-sec').hidden = false;
-    $('skills').innerHTML = p.skills.map(k => `<div><h3>${esc(k.name)}</h3><p>${esc(k.detail)}</p></div>`).join('');
+    $('skills').innerHTML = p.skills.map(k => `<span title="${esc(k.detail)}">${esc(k.name)}</span>`).join('');
   }
-  if (p.did && p.did.length) $('did').innerHTML = p.did.map(d => `<li>${esc(d)}</li>`).join('');
-  else $('did-sec').hidden = true;
+  // p.did stays in projects.js but is not shown: the sections already tell that story
   $('tags').innerHTML = (p.tags || []).map(t => `<span>${esc(t)}</span>`).join('');
 
   const gal = (p.gallery || []).filter(g => g && g.src);

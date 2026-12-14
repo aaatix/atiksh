@@ -22,10 +22,7 @@
 <meta name="twitter:description" content="Atiksh Verma, mechanical engineering student at Purdue. Aerodynamics, rockets and cars.">
 <meta name="twitter:image" content="https://atikshverma.com/images/og-image.png">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=20261213b">
+<link rel="stylesheet" href="styles.css?v=20261214a">
 </head>
 <body>
 
@@ -37,10 +34,10 @@
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Skills</a></li>
       <li><a href="#contact">Contact</a></li>
-      <li class="m-only"><a href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a></li>
+      <li class="m-only"><a href="resume.pdf?v=20261214a" target="_blank" rel="noopener">Resume</a></li>
     </ul>
     <!-- Put resume.pdf in the same folder as this file -->
-    <a class="nav-cta" href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a>
+    <a class="nav-cta" href="resume.pdf?v=20261214a" target="_blank" rel="noopener">Resume</a>
     <button class="menu-btn" id="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
   </div>
 </nav>
@@ -61,7 +58,7 @@
     <p>I'm Atiksh. I work on race car aerodynamics and rockets, and I like taking a design from CAD to something that actually works.</p>
     <div class="ctas">
       <a class="btn primary" href="#projects">See my work</a>
-      <a class="link" href="resume.pdf?v=20261213b" target="_blank" rel="noopener">Resume</a>
+      <a class="link" href="resume.pdf?v=20261214a" target="_blank" rel="noopener">Resume</a>
     </div>
   </div>
   <a class="scroll-hint" href="#projects" aria-label="Scroll to projects"></a>
@@ -83,24 +80,13 @@
     <div class="wrap section-head reveal">
       <span class="eyebrow">Projects</span>
       <h2>Things I've built.</h2>
-      <p>Open a card for the full story, or tap + for a quick look.</p>
+      <p>Open a card for the full story.</p>
     </div>
     <div class="grid-wrap">
       <div class="grid" id="rail"></div>
     </div>
   </section>
 
-  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
-    <button class="close" id="close" aria-label="Close">×</button>
-    <div class="sheet-img" id="sheet-img"></div>
-    <div class="sheet-body">
-      <span class="eyebrow" id="sheet-cat"></span>
-      <h3 id="sheet-title"></h3>
-      <p id="sheet-text"></p>
-      <div class="tags" id="sheet-tags"></div>
-      <div class="ctas" id="sheet-link"></div>
-    </div>
-  </dialog>
 
   <section id="about">
     <div class="wrap">
@@ -176,8 +162,8 @@
 </footer>
 
 <!-- Bump ?v= on projects.js and styles.css with every update so browsers fetch the new files -->
-<script src="projects.js?v=20261213b"></script>
-<script src="events.js?v=20261213b"></script>
+<script src="projects.js?v=20261214a"></script>
+<script src="events.js?v=20261214a"></script>
 <script>
 const PROJECTS = window.PROJECTS;
 const EVENTS = window.EVENTS || [];
@@ -190,18 +176,17 @@ function fallback(box){
   if (img.complete && img.naturalWidth === 0) empty(); else img.addEventListener('error', empty);
 }
 
-// cards: click the card to open its page, click + for a quick preview
+// cards: click a card to open its project page
 const rail = $('rail');
-rail.innerHTML = PROJECTS.map((p, i) => `
+rail.innerHTML = PROJECTS.map(p => `
   <article class="card reveal">
-    <div class="thumb" data-hint="${esc(p.img)}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : ''}</div>
+    <div class="thumb" data-hint="${esc(p.img)}">${p.img ? `<img src="${esc(p.img.replace('images/', 'images/thumbs/'))}" alt="" loading="lazy" decoding="async">` : ''}</div>
     <div class="card-top">
       <span class="eyebrow">${esc(p.cats)}</span>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.desc)}</p>
     </div>
     <a class="cover" href="project.html?p=${encodeURIComponent(p.slug)}" aria-label="${esc(p.title)}, open project"></a>
-    <button class="plus" data-i="${i}" aria-label="Preview ${esc(p.title)}">+</button>
   </article>`).join('');
 rail.querySelectorAll('.thumb').forEach(fallback);
 
@@ -219,23 +204,6 @@ if (EVENTS.length) {
   $('events').hidden = true;
 }
 
-// preview sheet
-const sheet = $('sheet');
-rail.addEventListener('click', e => {
-  const btn = e.target.closest('.plus'); if (!btn) return;
-  const p = PROJECTS[btn.dataset.i];
-  $('sheet-cat').textContent = p.cats;
-  $('sheet-title').textContent = p.title;
-  $('sheet-text').textContent = p.overview || p.desc;
-  $('sheet-tags').innerHTML = p.tags.map(t => `<span>${esc(t)}</span>`).join('');
-  $('sheet-link').innerHTML = `<a class="btn primary" href="project.html?p=${encodeURIComponent(p.slug)}">View full project</a>`
-    + (p.link ? `<a class="link" href="${esc(p.link)}" target="_blank" rel="noopener">Visit site</a>` : '');
-  $('sheet-img').innerHTML = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.title)}">` : '';
-  $('sheet-img').className = 'sheet-img'; fallback($('sheet-img'));
-  sheet.showModal();
-});
-$('close').onclick = () => sheet.close();
-sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
 
 // mobile menu
 const nav = $('nav');
@@ -280,6 +248,6 @@ $('copy').addEventListener('click', () => {
   navigator.clipboard?.writeText(addr).then(() => { $('toast').textContent = 'Copied to clipboard'; setTimeout(() => $('toast').textContent = '', 1800); });
 });
 </script>
-<script src="sims.js?v=20261213b"></script>
+<script src="sims.js?v=20261214a" defer></script>
 </body>
 </html>
